@@ -51,6 +51,21 @@ type NamespaceMethodMapping = {
   Humidity: ['SetConfig', 'GetConfig', 'GetStatus'];
   Illuminance: ['GetConfig', 'SetConfig', 'GetStatus'];
   Input: ['SetConfig', 'GetConfig', 'GetStatus', 'CheckExpression', 'ResetCounters', 'Trigger'];
+  LedStrip: [
+    'SetConfig',
+    'GetConfig',
+    'GetStatus',
+    'Set',
+    'Toggle',
+    'ResetEffect',
+    'ListAllEffects',
+    'ListAllPalettes',
+    'AddEffect',
+    'RemoveEffect',
+    'NextEffect',
+    'ListAllProtocols',
+    'TestColors',
+  ];
   Light: [
     'GetConfig',
     'SetConfig',

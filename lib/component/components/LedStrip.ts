@@ -1,0 +1,169 @@
+import type ShellyLocalDevice from '../../local/LocalDevice.js';
+import type { RpcChannel } from '../../rpc/channel/RpcChannel.js';
+import type { RecursivePartial } from '../../util.js';
+import { type AllowedPrimitives, ComponentWithId } from '../Component.js';
+import AddEffect, { type AddEffectParams } from './LedStrip/AddEffect.js';
+import capabilitiesOptions from './LedStrip/capabilitiesOptions.json' with { type: 'json' };
+import GetConfig from './LedStrip/GetConfig.js';
+import GetStatus from './LedStrip/GetStatus.js';
+import ListAllEffects from './LedStrip/ListAllEffects.js';
+import ListAllPalettes, { type ListAllPalettesParams } from './LedStrip/ListAllPalettes.js';
+import ListAllProtocols from './LedStrip/ListAllProtocols.js';
+import NextEffect from './LedStrip/NextEffect.js';
+import RemoveEffect from './LedStrip/RemoveEffect.js';
+import ResetEffect from './LedStrip/ResetEffect.js';
+import Set, { type LedStripSetParams } from './LedStrip/Set.js';
+import SetConfig from './LedStrip/SetConfig.js';
+import TestColors from './LedStrip/TestColors.js';
+import Toggle from './LedStrip/Toggle.js';
+import type { ComponentMethod } from './Shelly/ListMethods.js';
+
+export type LedStripConfig = {
+  /** ID of the LedStrip component instance */
+  id: number;
+  /** Display name of the LED strip */
+  name: string | null;
+  /** Enable or disable the LED strip */
+  enable?: boolean;
+  /** Number of LEDs per module (1-1024). Fixed on some devices. */
+  num_leds?: number;
+  /** Number of cascaded LED modules (1-256). Fixed on some devices. Total LED count: num_leds × num_modules */
+  num_modules?: number;
+  /** LED protocol: 0=WS2812, 1=WS2812B (default), 2=WS2811, 3=SK6812, 4=WS2811_W, 5=SK9822 */
+  protocol?: 0 | 1 | 2 | 3 | 4 | 5;
+  /** Color order for LED protocol. One of: default, rgb, grb, brg, rbg, gbr, bgr. Default depends on protocol. */
+  color_order?: 'default' | 'rgb' | 'grb' | 'brg' | 'rbg' | 'gbr' | 'bgr';
+  /** State on boot: 0=Off, 1=On, 2=Restore last (default), 3=Toggle */
+  initial_state: 0 | 1 | 2 | 3;
+  /** List of effect keys (built-in and script effects) */
+  effects: string[];
+  /** Effect update interval in milliseconds (default: 33ms = 30 FPS) */
+  effect_interval_ms: number;
+  /** DDP (Distributed Display Protocol) UDP listen port for external pixel control. Set to 0 to disable (default). */
+  ddp_port: number;
+};
+
+export type LedStripStatus = {
+  /** ID of the LedStrip component instance */
+  id: number;
+  /** Whether the LED strip is on */
+  on: boolean;
+  /** Current brightness 0-100% */
+  brightness: number;
+  /** Current RGB color as array [r, g, b] with values 0-255 */
+  rgb?: [number, number, number];
+  /** Red channel current value 0-255 */
+  r?: number;
+  /** Green channel current value 0-255 */
+  g?: number;
+  /** Blue channel current value 0-255 */
+  b?: number;
+  /** Background RGB color as array [r, g, b] with values 0-255 */
+  bg_rgb?: [number, number, number];
+  /** Background red channel 0-255 */
+  bg_r?: number;
+  /** Background green channel 0-255 */
+  bg_g?: number;
+  /** Background blue channel 0-255 */
+  bg_b?: number;
+  /** Currently active effect key */
+  effect: string;
+  /** Effect speed 0-100 */
+  speed?: number;
+  /** Effect intensity 0-100 */
+  intensity?: number;
+  /** Current palette name */
+  palette?: string;
+  /** Effect direction reversed */
+  reverse?: boolean;
+  /** Active power in watts (if power monitoring is available) */
+  apower?: number;
+  /** Internal temperature in Celsius (if temperature sensor is available) */
+  temperature?: number;
+};
+
+export type LedStripHomeySettings = object; // todo: homey settings
+
+/**
+ * The LedStrip component controls addressable LED strips and matrices with an integrated effects engine.
+ * It supports a wide range of LED protocols (WS2812, WS2812B, WS2811, SK6812, WS2811_W, SK9822)
+ * and provides real-time control via RPC, MQTT, WebSocket, and JavaScript scripting.
+ *
+ * The component includes effects playback, color control, brightness adjustment,
+ * and optional audio analyzer integration for sound-reactive effects. It uses LedStrip as RPC namespace.
+ */
+export default class LedStrip extends ComponentWithId<
+  'LedStrip',
+  LedStripStatus,
+  LedStripConfig,
+  LedStripHomeySettings
+> {
+  protected _SetConfig = SetConfig;
+  protected _GetConfig = GetConfig;
+  protected _GetStatus = GetStatus;
+  public readonly namespace = 'LedStrip';
+  public static readonly uiName = 'LED Strip';
+  public static readonly key = 'ledstrip';
+
+  public async Set(channel: RpcChannel, params: LedStripSetParams): ReturnType<typeof Set> {
+    return Set(channel, this.id, params);
+  }
+
+  public async Toggle(channel: RpcChannel): ReturnType<typeof Toggle> {
+    return Toggle(channel, this.id);
+  }
+
+  public async ResetEffect(channel: RpcChannel): ReturnType<typeof ResetEffect> {
+    return ResetEffect(channel, this.id);
+  }
+
+  public async ListAllEffects(channel: RpcChannel): ReturnType<typeof ListAllEffects> {
+    return ListAllEffects(channel, this.id);
+  }
+
+  public async ListAllPalettes(channel: RpcChannel, params: ListAllPalettesParams): ReturnType<typeof ListAllPalettes> {
+    return ListAllPalettes(channel, this.id, params);
+  }
+
+  public async AddEffect(channel: RpcChannel, params: AddEffectParams): ReturnType<typeof AddEffect> {
+    return AddEffect(channel, this.id, params);
+  }
+
+  public async RemoveEffect(channel: RpcChannel, params: AddEffectParams): ReturnType<typeof RemoveEffect> {
+    return RemoveEffect(channel, this.id, params);
+  }
+
+  public async NextEffect(channel: RpcChannel): ReturnType<typeof NextEffect> {
+    return NextEffect(channel, this.id);
+  }
+
+  public async ListAllProtocols(channel: RpcChannel): ReturnType<typeof ListAllProtocols> {
+    return ListAllProtocols(channel, this.id);
+  }
+
+  public async TestColors(channel: RpcChannel): ReturnType<typeof TestColors> {
+    return TestColors(channel, this.id);
+  }
+
+  public async registerHomeyDevice(
+    homeyDevice: ShellyLocalDevice,
+    _methods: ComponentMethod<'LedStrip'>[],
+  ): Promise<string[]> {
+    const componentCapabilities: string[] = [];
+
+    // todo: implement
+
+    return componentCapabilities;
+  }
+
+  public async onStatusUpdate(
+    homeyDevice: ShellyLocalDevice,
+    status: RecursivePartial<LedStripStatus, AllowedPrimitives>,
+  ): Promise<void> {
+    // todo: implement
+  }
+
+  public async onConfigUpdate(homeyDevice: ShellyLocalDevice, config: LedStripConfig): Promise<void> {
+    // todo: implement
+  }
+}
