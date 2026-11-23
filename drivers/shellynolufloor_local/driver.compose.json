@@ -1,0 +1,13 @@
+{
+  "$extends": ["local"],
+  "name": {
+    "en": "Nolu Floor - LAN"
+  },
+  "class": "light",
+  "capabilities": ["onoff"],
+  "images": {
+    "small": "/assets/drivers/shellynolufloor/images/small.png",
+    "large": "/assets/drivers/shellynolufloor/images/large.png",
+    "xlarge": "/assets/drivers/shellynolufloor/images/xlarge.png"
+  }
+}

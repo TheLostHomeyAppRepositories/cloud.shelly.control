@@ -1,0 +1,13 @@
+{
+  "$extends": ["local"],
+  "name": {
+    "en": "Nolu Hexo - LAN"
+  },
+  "class": "light",
+  "capabilities": ["onoff"],
+  "images": {
+    "small": "/assets/drivers/shellynoluhexo/images/small.png",
+    "large": "/assets/drivers/shellynoluhexo/images/large.png",
+    "xlarge": "/assets/drivers/shellynoluhexo/images/xlarge.png"
+  }
+}

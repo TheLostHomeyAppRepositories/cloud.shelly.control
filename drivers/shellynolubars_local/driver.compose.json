@@ -1,0 +1,13 @@
+{
+  "$extends": ["local"],
+  "name": {
+    "en": "Nolu Bars - LAN"
+  },
+  "class": "light",
+  "capabilities": ["onoff"],
+  "images": {
+    "small": "/assets/drivers/shellynolubars/images/small.png",
+    "large": "/assets/drivers/shellynolubars/images/large.png",
+    "xlarge": "/assets/drivers/shellynolubars/images/xlarge.png"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$extends": ["local"],
+  "name": {
+    "en": "Nolu Trigon - LAN"
+  },
+  "class": "light",
+  "capabilities": ["onoff"],
+  "images": {
+    "small": "/assets/drivers/shellynolutrigon/images/small.png",
+    "large": "/assets/drivers/shellynolutrigon/images/large.png",
+    "xlarge": "/assets/drivers/shellynolutrigon/images/xlarge.png"
+  }
+}

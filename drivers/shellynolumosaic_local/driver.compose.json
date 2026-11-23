@@ -1,0 +1,13 @@
+{
+  "$extends": ["local"],
+  "name": {
+    "en": "Nolu Mosaic - LAN"
+  },
+  "class": "light",
+  "capabilities": ["onoff"],
+  "images": {
+    "small": "/assets/drivers/shellynolumosaic/images/small.png",
+    "large": "/assets/drivers/shellynolumosaic/images/large.png",
+    "xlarge": "/assets/drivers/shellynolumosaic/images/xlarge.png"
+  }
+}
