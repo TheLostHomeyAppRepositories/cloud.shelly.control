@@ -897,6 +897,10 @@ export class VirtualDevice {
       } else if (event.event === 'scheduled_restart') {
         this.log('Device is restarting');
         void this.transition({ action: 'going_offline' });
+      } else if (event.component === 'irreceiver') {
+        // todo: support IR receiver?
+        // Currently only available on Nolu devices, and not documented at all.
+        this.debug('IR receiver event', JSON.stringify(event));
       } else {
         const component = this.virtualComponents.get(event.component);
         if (component !== undefined) {
