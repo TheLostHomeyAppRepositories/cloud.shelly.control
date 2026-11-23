@@ -80,10 +80,12 @@ type ConnectionSpecification = {
 
 export const IGNORED_NO_IMPLEMENTATION_COMPONENTS = [
   'ble',
+  'blereceiver',
   'bthome',
   'cloud',
   'eth',
   'ffs',
+  'irreceiver',
   'knx',
   'matter',
   'modbus',
