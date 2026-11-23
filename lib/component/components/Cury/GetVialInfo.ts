@@ -1,5 +1,6 @@
 import type { RpcChannel } from '../../../rpc/channel/RpcChannel.js';
 import { createRequestFrame, type ResponseSuccessFrame } from '../../../rpc/Rpc.js';
+import type { RGBArray } from '../../../types.js';
 
 export type CuryGetVialInfoParams<Slot extends 'left' | 'right' | undefined> = {
   /** Name of the slot in which the vial is placed */
@@ -25,11 +26,11 @@ type CuryVialSlotInfo = {
   serial: string;
   color_intensity: {
     brightness: number;
-    rgb: [number, number, number];
+    rgb: RGBArray;
   };
   color_level: {
     brightness: number;
-    rgb: [number, number, number];
+    rgb: RGBArray;
   };
 };
 

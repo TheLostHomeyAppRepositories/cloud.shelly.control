@@ -1,6 +1,7 @@
 import type ShellyApp from '../../../app.js';
 import type ShellyLocalDevice from '../../local/LocalDevice.js';
 import { safeSetCapabilityValue, safeTriggerDeviceCard } from '../../safeFunctions.js';
+import type { RGBArray } from '../../types.js';
 import { translate } from '../../util.js';
 import { ComponentWithId } from '../Component.js';
 import capabilitiesOptions from './CameraZone/capabilitiesOptions.json' with { type: 'json' };
@@ -28,7 +29,7 @@ export type CameraZoneConfig = {
   /** Polygon coordinates in the format [x0, y0, x1, y1, ...]. The coordinate values use the normalized grid described in the coordinate system section: each axis ranges from 0 to 10000. At least two points (4 values) must be supplied. */
   coordinates: number[];
   /** Optional. Preview color in the format [R, G, B], where each component is in the range 0..255. */
-  color?: [number, number, number];
+  color?: RGBArray;
   /** Optional. Human-readable zone name. */
   name?: string;
 };

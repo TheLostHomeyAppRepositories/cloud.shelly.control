@@ -1,5 +1,6 @@
 import type { RpcChannel } from '../../../rpc/channel/RpcChannel.js';
 import { createRequestFrame, type ResponseSuccessFrame } from '../../../rpc/Rpc.js';
+import type { RGBArray } from '../../../types.js';
 
 /**
  * At least one of the parameters (on, brightness, rgb/r/g/b, effect, speed, intensity, palette, or reverse) is required.
@@ -11,7 +12,7 @@ export type LedStripSetParams = {
   brightness?: number;
 
   /** RGB color as array [r, g, b] with values 0-255 (e.g., [255, 0, 0] for red). Optional */
-  rgb?: [number, number, number];
+  rgb?: RGBArray;
   /** Red channel 0-255. Optional */
   r?: number;
   /** Green channel 0-255. Optional */
@@ -20,7 +21,7 @@ export type LedStripSetParams = {
   b?: number;
 
   /** Background RGB color as array [r, g, b] with values 0-255. Optional */
-  bg_rgb?: [number, number, number];
+  bg_rgb?: RGBArray;
   /** Background red channel 0-255. Optional */
   bg_r?: number;
   /** Background green channel 0-255. Optional */

@@ -1,5 +1,6 @@
 import { type AllowedPrimitives, ComponentWithoutId } from '../Component.js';
 import { parseNightModeActiveBetween } from '../util/NightMode.js';
+import type { RGBArray } from '../../types.js';
 import GetConfig from './PlugsUI/GetConfig.js';
 import SetConfig from './PlugsUI/SetConfig.js';
 import GetStatus from './PlugsUI/GetStatus.js';
@@ -53,7 +54,7 @@ export type PlugsUIConfig = {
 
 export type LedConfiguration = {
   // range 0-100
-  rgb: [number, number, number] | null;
+  rgb: RGBArray | null;
   // range 0-100
   brightness: number;
 };

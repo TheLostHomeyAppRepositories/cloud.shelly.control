@@ -4,6 +4,7 @@ import type { NotificationEventParam } from '../../rpc/Rpc.js';
 import { safeTriggerDeviceCard } from '../../safeFunctions.js';
 import { createMitt, translate } from '../../util.js';
 import { ComponentWithId } from '../Component.js';
+import type { RGBArray } from '../../types.js';
 import type { IlluminanceStatus } from './Illuminance.js';
 import capabilitiesOptions from './PresenceZone/capabilitiesOptions.json' with { type: 'json' };
 import GetConfig from './PresenceZone/GetConfig.js';
@@ -23,7 +24,7 @@ export type PresenceZoneConfig = {
    *
    * Range 0 - 255
    */
-  color: [number, number, number];
+  color: RGBArray;
   /** Active period of presence before trigger (in seconds) */
   presence_delay: number | null;
   /** Active period of absence before trigger (in seconds) */

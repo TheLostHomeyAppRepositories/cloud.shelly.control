@@ -4,6 +4,7 @@ import type { RpcChannel } from '../../rpc/channel/RpcChannel.js';
 import { deepAssign, includesAny, type RecursivePartial } from '../../util.js';
 import { type AllowedPrimitives, ComponentWithId } from '../Component.js';
 import { parseNightModeActiveBetween } from '../util/NightMode.js';
+import type { RGBArray } from '../../types.js';
 import DimDown, { type RGBCCTDimDownParams } from './RGBCCT/DimDown.js';
 import DimStop from './RGBCCT/DimStop.js';
 import DimUp, { type RGBCCTDimUpParams } from './RGBCCT/DimUp.js';
@@ -52,7 +53,7 @@ export type RGBCCTConfig = {
     brightness: number | null;
 
     /** Color level when night mode is active. Red, Green, Blue [r,g,b] - each value represents level between 0..255. null overrides night_mode.rgb array with current rgb array when night mode starts. Default value 255 for each color */
-    rgb: [number, number, number] | null;
+    rgb: RGBArray | null;
 
     /** Color temperature level limit (in Kelvin) when night mode is active. null overrides night_mode.ct value with current ct value when night mode starts. Default value: 50% of ct_range. For DuoBulbG3: 4600 */
     ct: number | null;
@@ -82,7 +83,7 @@ export type RGBCCTStatus = {
   output: boolean;
 
   /** Current Red, Green, Blue [r,g,b] level 0..255 */
-  rgb: [number, number, number];
+  rgb: RGBArray;
 
   /** Current color temperature level (in Kelvin) */
   ct: number;
@@ -102,7 +103,7 @@ export type RGBCCTStatus = {
       /** True if the output channel becomes on, false otherwise */
       output: boolean;
       /** Red, Green, Blue [r,g,b] level 0..255 */
-      rgb: [number, number, number];
+      rgb: RGBArray;
       /** Color temperature level (in Kelvin) */
       ct: number;
       /** Brightness level (in percent) */

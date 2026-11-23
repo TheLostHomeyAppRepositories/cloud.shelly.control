@@ -1,7 +1,9 @@
+import convert from 'color-convert';
 import type ShellyLocalDevice from '../../local/LocalDevice.js';
 import type { RpcChannel } from '../../rpc/channel/RpcChannel.js';
 import type { RecursivePartial } from '../../util.js';
 import { type AllowedPrimitives, ComponentWithId } from '../Component.js';
+import type { RGBArray } from '../../types.js';
 import AddEffect, { type AddEffectParams } from './LedStrip/AddEffect.js';
 import capabilitiesOptions from './LedStrip/capabilitiesOptions.json' with { type: 'json' };
 import GetConfig from './LedStrip/GetConfig.js';
@@ -51,7 +53,7 @@ export type LedStripStatus = {
   /** Current brightness 0-100% */
   brightness: number;
   /** Current RGB color as array [r, g, b] with values 0-255 */
-  rgb?: [number, number, number];
+  rgb?: RGBArray;
   /** Red channel current value 0-255 */
   r?: number;
   /** Green channel current value 0-255 */
@@ -59,7 +61,7 @@ export type LedStripStatus = {
   /** Blue channel current value 0-255 */
   b?: number;
   /** Background RGB color as array [r, g, b] with values 0-255 */
-  bg_rgb?: [number, number, number];
+  bg_rgb?: RGBArray;
   /** Background red channel 0-255 */
   bg_r?: number;
   /** Background green channel 0-255 */
@@ -151,7 +153,55 @@ export default class LedStrip extends ComponentWithId<
   ): Promise<string[]> {
     const componentCapabilities: string[] = [];
 
-    // todo: implement
+    const onOffCapabilityListener = async (value: boolean): Promise<void> => {
+      await this.Set(this.device.getChannel(), { on: value });
+    };
+
+    const dimCapabilityListener = async (value: number): Promise<void> => {
+      await this.Set(this.device.getChannel(), {
+        brightness: value * 100,
+      });
+    };
+
+    for (const [statusKey, homeyCapability, capabilityListener] of [
+      ['on', 'onoff', onOffCapabilityListener],
+      ['brightness', 'dim', dimCapabilityListener],
+      ['apower', 'measure_power'],
+    ] as const) {
+      if (this.status[statusKey] !== undefined) {
+        const capabilityOptions = capabilitiesOptions[homeyCapability as never];
+        componentCapabilities.push(
+          await this.registerCapability(homeyDevice, homeyCapability, capabilityOptions, capabilityListener),
+        );
+      }
+    }
+
+    const hueHomeyCapability = 'light_hue';
+    const hueCapabilityId = await this.registerCapability(
+      homeyDevice,
+      hueHomeyCapability,
+      capabilitiesOptions[hueHomeyCapability as never],
+    );
+    const saturationHomeyCapability = 'light_saturation';
+    const saturationCapabilityId = await this.registerCapability(
+      homeyDevice,
+      saturationHomeyCapability,
+      capabilitiesOptions[saturationHomeyCapability as never],
+    );
+    homeyDevice.registerMultipleCapabilityListener([hueCapabilityId, saturationCapabilityId], async values => {
+      await this.Set(this.device.getChannel(), {
+        effect: 'solid',
+        rgb: convert.hsv.rgb(
+          (values[hueCapabilityId] ?? homeyDevice.getCapabilityValue(hueCapabilityId)) * 360,
+          (values[saturationCapabilityId] ?? homeyDevice.getCapabilityValue(saturationCapabilityId)) * 100,
+          100,
+        ),
+      });
+    });
+
+    componentCapabilities.push(hueCapabilityId, saturationCapabilityId);
+
+    // todo: implement more
 
     return componentCapabilities;
   }
@@ -160,7 +210,22 @@ export default class LedStrip extends ComponentWithId<
     homeyDevice: ShellyLocalDevice,
     status: RecursivePartial<LedStripStatus, AllowedPrimitives>,
   ): Promise<void> {
-    // todo: implement
+    if (status.on !== undefined) {
+      await this.setCapabilityValue(homeyDevice, 'onoff', status.on);
+    }
+    if (status.brightness !== undefined) {
+      await this.setCapabilityValue(homeyDevice, 'dim', status.brightness / 100);
+    }
+    if (status.apower !== undefined) {
+      await this.setCapabilityValue(homeyDevice, 'measure_power', status.apower);
+    }
+    if (status.rgb !== undefined) {
+      const hsv = convert.rgb.hsv(status.rgb[0], status.rgb[1], status.rgb[2]);
+      await this.setCapabilityValue(homeyDevice, 'light_hue', hsv[0] / 360);
+      await this.setCapabilityValue(homeyDevice, 'light_saturation', hsv[1] / 100);
+    }
+
+    // todo: implement more
   }
 
   public async onConfigUpdate(homeyDevice: ShellyLocalDevice, config: LedStripConfig): Promise<void> {

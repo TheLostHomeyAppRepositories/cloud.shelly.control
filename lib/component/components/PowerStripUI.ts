@@ -1,5 +1,6 @@
 import { type AllowedPrimitives, ComponentWithoutId } from '../Component.js';
 import { parseNightModeActiveBetween } from '../util/NightMode.js';
+import type { RGBArray } from '../../types.js';
 import GetConfig from './PowerStripUI/GetConfig.js';
 import SetConfig from './PowerStripUI/SetConfig.js';
 import GetStatus from './PowerStripUI/GetStatus.js';
@@ -57,7 +58,7 @@ export type PowerStripUIConfig = {
 
 export type LedConfiguration = {
   // range 0-100
-  rgb: [number, number, number] | null;
+  rgb: RGBArray | null;
   // range 0-100
   brightness: number;
 };

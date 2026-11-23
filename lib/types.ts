@@ -60,3 +60,5 @@ export type ShellyBluDeviceData = {
 export type ShellyBluListDeviceProperties = ListDeviceProperties & {
   data: ShellyBluDeviceData;
 };
+
+export type RGBArray = [number, number, number];

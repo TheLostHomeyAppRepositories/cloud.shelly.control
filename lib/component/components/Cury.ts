@@ -1,4 +1,5 @@
 import { type AllowedPrimitives, ComponentWithId } from '../Component.js';
+import type { RGBArray } from '../../types.js';
 import SetConfig from './Cury/SetConfig.js';
 import GetConfig from './Cury/GetConfig.js';
 import GetStatus from './Cury/GetStatus.js';
@@ -51,7 +52,7 @@ export type CuryConfig = {
      *
      * Red, Green, Blue [r,g,b] - each value represents level between 0..255
      */
-    color: [number, number, number];
+    color: RGBArray;
     /**
      * Ambient color brightness if no vial is active/present or neither vial has color data.
      *

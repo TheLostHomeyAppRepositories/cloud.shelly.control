@@ -1,6 +1,7 @@
 import type { RpcChannel } from '../../../rpc/channel/RpcChannel.js';
 import { createRequestFrame, type ResponseSuccessFrame } from '../../../rpc/Rpc.js';
 import type { Either5 } from '../../../util.js';
+import type { RGBArray } from '../../../types.js';
 
 export type RGBCCTSetParams = {
   // Optional flip-back timer in seconds.
@@ -18,7 +19,7 @@ export type RGBCCTSetParams = {
   },
   {
     // Color temperature level (in Kelvin)
-    rgb?: [number, number, number];
+    rgb?: RGBArray;
   },
   {
     // Operating mode of the light output
