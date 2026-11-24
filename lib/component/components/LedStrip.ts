@@ -1,7 +1,7 @@
 import convert from 'color-convert';
 import type ShellyLocalDevice from '../../local/LocalDevice.js';
 import type { RpcChannel } from '../../rpc/channel/RpcChannel.js';
-import type { RecursivePartial } from '../../util.js';
+import { type RecursivePartial, translate } from '../../util.js';
 import { type AllowedPrimitives, ComponentWithId } from '../Component.js';
 import type { RGBArray } from '../../types.js';
 import AddEffect, { type AddEffectParams } from './LedStrip/AddEffect.js';
@@ -19,6 +19,7 @@ import SetConfig from './LedStrip/SetConfig.js';
 import TestColors from './LedStrip/TestColors.js';
 import Toggle from './LedStrip/Toggle.js';
 import type { ComponentMethod } from './Shelly/ListMethods.js';
+import { safeSetCapabilityValue, safeTriggerDeviceCard } from '../../safeFunctions.js';
 
 export type LedStripConfig = {
   /** ID of the LedStrip component instance */
@@ -167,6 +168,7 @@ export default class LedStrip extends ComponentWithId<
       ['on', 'onoff', onOffCapabilityListener],
       ['brightness', 'dim', dimCapabilityListener],
       ['apower', 'measure_power'],
+      ['temperature', 'measure_temperature.led_strip'],
     ] as const) {
       if (this.status[statusKey] !== undefined) {
         const capabilityOptions = capabilitiesOptions[homeyCapability as never];
@@ -218,6 +220,10 @@ export default class LedStrip extends ComponentWithId<
 
     componentCapabilities.push(effectsCapabilityId);
 
+    if (this.status.temperature !== undefined) {
+      componentCapabilities.push('hidden.has_temperature_measurement');
+    }
+
     // todo: implement more
 
     return componentCapabilities;
@@ -245,10 +251,36 @@ export default class LedStrip extends ComponentWithId<
     if (status.effect !== undefined) {
       await this.setCapabilityValue(homeyDevice, 'shelly_led_effect', status.effect);
     }
+
+    const temperature = status.temperature;
+    if (temperature !== undefined) {
+      await safeSetCapabilityValue(homeyDevice, 'measure_temperature.led_strip', temperature);
+      if (temperature !== null) {
+        await safeTriggerDeviceCard(
+          homeyDevice,
+          'measure_temperature_changed',
+          { measure_temperature: temperature },
+          { component: this.getComponentKey() },
+        );
+      }
+    }
+
     // todo: implement more
   }
 
   public async onConfigUpdate(homeyDevice: ShellyLocalDevice, config: LedStripConfig): Promise<void> {
     // todo: implement
+  }
+
+  public getAutocompleteTitle(device: ShellyLocalDevice, capability: string): string {
+    const displayId = this.id < 100 ? this.id + 1 : this.id;
+    const name = this.config.name !== null ? this.config.name : `${displayId}`;
+    if (capability === 'measure_temperature') {
+      return translate(device.homey.__('locale'), capabilitiesOptions['measure_temperature'].title, {
+        name: name,
+      });
+    }
+
+    return super.getAutocompleteTitle(device, capability);
   }
 }

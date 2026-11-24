@@ -5,6 +5,7 @@ import Light from '../component/components/Light.js';
 import Switch from '../component/components/Switch.js';
 import Temperature from '../component/components/Temperature.js';
 import type ShellyLocalDevice from '../local/LocalDevice.js';
+import LedStrip from '../component/components/LedStrip.js';
 
 export function registerTemperatureFlowCards(app: ShellyApp): void {
   const getTemperatureComponents = (
@@ -22,7 +23,8 @@ export function registerTemperatureFlowCards(app: ShellyApp): void {
         component instanceof Switch ||
         component instanceof Light ||
         component instanceof Cover ||
-        component instanceof CircuitBreaker
+        component instanceof CircuitBreaker ||
+        component instanceof LedStrip
       ) {
         return component.status.temperature !== undefined;
       }
