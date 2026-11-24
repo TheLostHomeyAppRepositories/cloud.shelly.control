@@ -20,6 +20,7 @@ import TestColors from './LedStrip/TestColors.js';
 import Toggle from './LedStrip/Toggle.js';
 import type { ComponentMethod } from './Shelly/ListMethods.js';
 import { safeSetCapabilityValue, safeTriggerDeviceCard } from '../../safeFunctions.js';
+import type ShellyApp from '../../../app.js';
 
 export type LedStripConfig = {
   /** ID of the LedStrip component instance */
@@ -317,5 +318,52 @@ export default class LedStrip extends ComponentWithId<
     }
 
     return super.getAutocompleteTitle(device, capability);
+  }
+
+  public static registerFlowCards(app: ShellyApp): void {
+    app.homey.flow
+      .getActionCard('set_shelly_led_effect')
+      .registerArgumentAutocompleteListener('value', async (query, { device }: { device: ShellyLocalDevice }) => {
+        if (device.virtualDevice === undefined) {
+          return [];
+        }
+
+        const component = device.virtualComponents.values().find(component => component instanceof LedStrip);
+
+        if (component === undefined) {
+          return [];
+        }
+
+        const effectsResponse = await component.ListAllEffects(device.virtualDevice.getChannel());
+
+        return effectsResponse.result.effects
+          .map(effect => ({ id: effect.key, name: effect.name }))
+          .filter(effect => effect.name.toLowerCase().includes(query.trim().toLowerCase()));
+      })
+      .registerRunListener((cardArgs: { device: ShellyLocalDevice; value: { name: string; id: string } }) => {
+        const component = cardArgs.device.virtualComponents.values().find(component => component instanceof LedStrip);
+        if (component === undefined) {
+          throw new Error(app.homey.__('error.component_not_found', { component: `${LedStrip}:0` }));
+        }
+        const channel = cardArgs.device.virtualDevice?.getChannel();
+        if (channel === undefined) {
+          throw new Error(app.homey.__('error.host_unreachable'));
+        }
+        return component.Set(channel, { effect: cardArgs.value.id });
+      });
+
+    app.homey.flow
+      .getActionCard('next_shelly_led_effect')
+      .registerRunListener((cardArgs: { device: ShellyLocalDevice }) => {
+        const component = cardArgs.device.virtualComponents.values().find(component => component instanceof LedStrip);
+        if (component === undefined) {
+          throw new Error(app.homey.__('error.component_not_found', { component: `${LedStrip}:0` }));
+        }
+        const channel = cardArgs.device.virtualDevice?.getChannel();
+        if (channel === undefined) {
+          throw new Error(app.homey.__('error.host_unreachable'));
+        }
+        return component.NextEffect(channel);
+      });
   }
 }
