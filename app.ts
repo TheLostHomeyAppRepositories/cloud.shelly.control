@@ -7,6 +7,7 @@ import Boolean from './lib/component/components/Boolean.js';
 import Button from './lib/component/components/Button.js';
 import Camera from './lib/component/components/Camera.js';
 import CameraZone from './lib/component/components/CameraZone.js';
+import CircuitBreaker from './lib/component/components/CircuitBreaker.js';
 import DevicePower from './lib/component/components/DevicePower.js';
 import Enum from './lib/component/components/Enum.js';
 import Input from './lib/component/components/Input.js';
@@ -23,7 +24,6 @@ import { createHttpChannel } from './lib/HomeyRPCChannels.js';
 import { getIp } from './lib/LocalIp.js';
 import OutboundWsServer from './lib/rpc/OutboundWsServer.js';
 import { type SerializedVirtualDevice, VirtualDevice } from './lib/VirtualDevice.js';
-import CircuitBreaker from './lib/component/components/CircuitBreaker.js';
 import type ShellyLocalDevice from './lib/local/LocalDevice.js';
 
 sourceMapSupport.install();
