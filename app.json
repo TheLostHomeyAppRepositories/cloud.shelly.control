@@ -18483,6 +18483,53 @@
       "id": "shellynolubars_local",
       "settings": [
         {
+          "id": "LedStrip:initial_state",
+          "type": "dropdown",
+          "label": {
+            "en": "LED Strip - Startup State"
+          },
+          "value": "2",
+          "values": [
+            {
+              "id": "0",
+              "label": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "1",
+              "label": {
+                "en": "On"
+              }
+            },
+            {
+              "id": "2",
+              "label": {
+                "en": "Restore Last"
+              }
+            },
+            {
+              "id": "3",
+              "label": {
+                "en": "Toggle"
+              }
+            }
+          ]
+        },
+        {
+          "id": "LedStrip:ddp_port",
+          "type": "number",
+          "label": {
+            "en": "LED Strip - DDP Port"
+          },
+          "hint": {
+            "en": "What UDP port the device listens on for Distributed Display Protocol control of the LEDs. Set to 0 to disable the port."
+          },
+          "value": 0,
+          "min": 0,
+          "step": 1
+        },
+        {
           "id": "installBleForwardingScript",
           "type": "checkbox",
           "label": {
@@ -18594,6 +18641,53 @@
       },
       "id": "shellynolufloor_local",
       "settings": [
+        {
+          "id": "LedStrip:initial_state",
+          "type": "dropdown",
+          "label": {
+            "en": "LED Strip - Startup State"
+          },
+          "value": "2",
+          "values": [
+            {
+              "id": "0",
+              "label": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "1",
+              "label": {
+                "en": "On"
+              }
+            },
+            {
+              "id": "2",
+              "label": {
+                "en": "Restore Last"
+              }
+            },
+            {
+              "id": "3",
+              "label": {
+                "en": "Toggle"
+              }
+            }
+          ]
+        },
+        {
+          "id": "LedStrip:ddp_port",
+          "type": "number",
+          "label": {
+            "en": "LED Strip - DDP Port"
+          },
+          "hint": {
+            "en": "What UDP port the device listens on for Distributed Display Protocol control of the LEDs. Set to 0 to disable the port."
+          },
+          "value": 0,
+          "min": 0,
+          "step": 1
+        },
         {
           "id": "installBleForwardingScript",
           "type": "checkbox",
@@ -18707,6 +18801,53 @@
       "id": "shellynoluhexo_local",
       "settings": [
         {
+          "id": "LedStrip:initial_state",
+          "type": "dropdown",
+          "label": {
+            "en": "LED Strip - Startup State"
+          },
+          "value": "2",
+          "values": [
+            {
+              "id": "0",
+              "label": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "1",
+              "label": {
+                "en": "On"
+              }
+            },
+            {
+              "id": "2",
+              "label": {
+                "en": "Restore Last"
+              }
+            },
+            {
+              "id": "3",
+              "label": {
+                "en": "Toggle"
+              }
+            }
+          ]
+        },
+        {
+          "id": "LedStrip:ddp_port",
+          "type": "number",
+          "label": {
+            "en": "LED Strip - DDP Port"
+          },
+          "hint": {
+            "en": "What UDP port the device listens on for Distributed Display Protocol control of the LEDs. Set to 0 to disable the port."
+          },
+          "value": 0,
+          "min": 0,
+          "step": 1
+        },
+        {
           "id": "installBleForwardingScript",
           "type": "checkbox",
           "label": {
@@ -18819,6 +18960,53 @@
       "id": "shellynolumosaic_local",
       "settings": [
         {
+          "id": "LedStrip:initial_state",
+          "type": "dropdown",
+          "label": {
+            "en": "LED Strip - Startup State"
+          },
+          "value": "2",
+          "values": [
+            {
+              "id": "0",
+              "label": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "1",
+              "label": {
+                "en": "On"
+              }
+            },
+            {
+              "id": "2",
+              "label": {
+                "en": "Restore Last"
+              }
+            },
+            {
+              "id": "3",
+              "label": {
+                "en": "Toggle"
+              }
+            }
+          ]
+        },
+        {
+          "id": "LedStrip:ddp_port",
+          "type": "number",
+          "label": {
+            "en": "LED Strip - DDP Port"
+          },
+          "hint": {
+            "en": "What UDP port the device listens on for Distributed Display Protocol control of the LEDs. Set to 0 to disable the port."
+          },
+          "value": 0,
+          "min": 0,
+          "step": 1
+        },
+        {
           "id": "installBleForwardingScript",
           "type": "checkbox",
           "label": {
@@ -18930,6 +19118,53 @@
       },
       "id": "shellynolutrigon_local",
       "settings": [
+        {
+          "id": "LedStrip:initial_state",
+          "type": "dropdown",
+          "label": {
+            "en": "LED Strip - Startup State"
+          },
+          "value": "2",
+          "values": [
+            {
+              "id": "0",
+              "label": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "1",
+              "label": {
+                "en": "On"
+              }
+            },
+            {
+              "id": "2",
+              "label": {
+                "en": "Restore Last"
+              }
+            },
+            {
+              "id": "3",
+              "label": {
+                "en": "Toggle"
+              }
+            }
+          ]
+        },
+        {
+          "id": "LedStrip:ddp_port",
+          "type": "number",
+          "label": {
+            "en": "LED Strip - DDP Port"
+          },
+          "hint": {
+            "en": "What UDP port the device listens on for Distributed Display Protocol control of the LEDs. Set to 0 to disable the port."
+          },
+          "value": 0,
+          "min": 0,
+          "step": 1
+        },
         {
           "id": "installBleForwardingScript",
           "type": "checkbox",

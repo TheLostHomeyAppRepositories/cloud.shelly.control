@@ -1,0 +1,34 @@
+{
+  "id": "LedStrip:initial_state",
+  "type": "dropdown",
+  "label": {
+    "en": "LED Strip - Startup State"
+  },
+  "value": "2",
+  "values": [
+    {
+      "id": "0",
+      "label": {
+        "en": "Off"
+      }
+    },
+    {
+      "id": "1",
+      "label": {
+        "en": "On"
+      }
+    },
+    {
+      "id": "2",
+      "label": {
+        "en": "Restore Last"
+      }
+    },
+    {
+      "id": "3",
+      "label": {
+        "en": "Toggle"
+      }
+    }
+  ]
+}

@@ -1,5 +1,12 @@
 [
   {
+    "$extends": "LedStrip.initial_state"
+  },
+  {
+    "$extends": "LedStrip.ddp_port"
+  },
+
+  {
     "$extends": "installBleForwardingScript"
   },
   {

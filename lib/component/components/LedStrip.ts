@@ -85,7 +85,10 @@ export type LedStripStatus = {
   temperature?: number;
 };
 
-export type LedStripHomeySettings = object; // todo: homey settings
+export type LedStripHomeySettings = {
+  'LedStrip:initial_state': '0' | '1' | '2' | '3';
+  'LedStrip:ddp_port': number;
+};
 
 /**
  * The LedStrip component controls addressable LED strips and matrices with an integrated effects engine.
@@ -269,7 +272,39 @@ export default class LedStrip extends ComponentWithId<
   }
 
   public async onConfigUpdate(homeyDevice: ShellyLocalDevice, config: LedStripConfig): Promise<void> {
-    // todo: implement
+    const newSettings: Partial<LedStripHomeySettings> = {};
+
+    if (config.initial_state !== undefined) {
+      newSettings['LedStrip:initial_state'] = `${config.initial_state}`;
+    }
+
+    if (config.ddp_port !== undefined) {
+      newSettings['LedStrip:ddp_port'] = config.ddp_port;
+    }
+
+    await homeyDevice.setComponentSettings(this.namespace, this.id, newSettings);
+  }
+
+  public async handleSettings(
+    _homeyDevice: ShellyLocalDevice,
+    { changedKeys, newSettings }: SettingsEvent<LedStripHomeySettings>,
+  ): Promise<boolean> {
+    const changedConfig: RecursivePartial<LedStripConfig, AllowedPrimitives> = {};
+
+    if (changedKeys.includes('LedStrip:initial_state')) {
+      changedConfig.initial_state = parseInt(newSettings['LedStrip:initial_state']) as 0 | 1 | 2 | 3;
+    }
+
+    if (changedKeys.includes('LedStrip:ddp_port')) {
+      changedConfig.ddp_port = newSettings['LedStrip:ddp_port'];
+    }
+
+    if (Object.keys(changedConfig).length <= 0) {
+      return false;
+    }
+
+    const result = await this.SetConfig(this.device.getChannel(), { config: changedConfig });
+    return result.result.restart_required;
   }
 
   public getAutocompleteTitle(device: ShellyLocalDevice, capability: string): string {

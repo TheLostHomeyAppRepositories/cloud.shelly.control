@@ -1,0 +1,13 @@
+{
+  "id": "LedStrip:ddp_port",
+  "type": "number",
+  "label": {
+    "en": "LED Strip - DDP Port"
+  },
+  "hint": {
+    "en": "What UDP port the device listens on for Distributed Display Protocol control of the LEDs. Set to 0 to disable the port."
+  },
+  "value": 0,
+  "min": 0,
+  "step": 1
+}
