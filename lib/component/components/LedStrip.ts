@@ -201,6 +201,23 @@ export default class LedStrip extends ComponentWithId<
 
     componentCapabilities.push(hueCapabilityId, saturationCapabilityId);
 
+    const effects = await this.ListAllEffects(this.device.getChannel());
+    const effectValues = effects.result.effects.map(effect => ({
+      id: effect.key,
+      title: effect.name,
+    }));
+
+    const effectsCapabilityId = await this.registerCapability(
+      homeyDevice,
+      'shelly_led_effect',
+      { values: effectValues },
+      async value => {
+        await this.Set(this.device.getChannel(), { effect: value });
+      },
+    );
+
+    componentCapabilities.push(effectsCapabilityId);
+
     // todo: implement more
 
     return componentCapabilities;
@@ -225,6 +242,9 @@ export default class LedStrip extends ComponentWithId<
       await this.setCapabilityValue(homeyDevice, 'light_saturation', hsv[1] / 100);
     }
 
+    if (status.effect !== undefined) {
+      await this.setCapabilityValue(homeyDevice, 'shelly_led_effect', status.effect);
+    }
     // todo: implement more
   }
 

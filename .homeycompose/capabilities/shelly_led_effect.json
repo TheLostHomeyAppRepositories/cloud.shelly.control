@@ -1,0 +1,10 @@
+{
+  "title": {
+    "en": "LED effect"
+  },
+  "type": "enum",
+  "uiComponent": "picker",
+  "getable": true,
+  "setable": true,
+  "values": []
+}

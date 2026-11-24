@@ -32999,6 +32999,16 @@
       "getable": true,
       "setable": false
     },
+    "shelly_led_effect": {
+      "title": {
+        "en": "LED effect"
+      },
+      "type": "enum",
+      "uiComponent": "picker",
+      "getable": true,
+      "setable": true,
+      "values": []
+    },
     "shelly_mute_alarm": {
       "title": {
         "en": "Mute"
