@@ -6,6 +6,12 @@
     "$extends": "LedStrip.ddp_port"
   },
   {
+    "$extends": "LedStrip.audio_gain"
+  },
+  {
+    "$extends": "LedStrip.audio_norm"
+  },
+  {
     "$extends": "installBleForwardingScript"
   },
   {

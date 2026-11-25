@@ -1,0 +1,11 @@
+{
+  "id": "LedStrip:audio_norm",
+  "type": "checkbox",
+  "label": {
+    "en": "LED Strip - Audio Analyzer Normalization"
+  },
+  "hint": {
+    "en": "Whether to use normalization in the analyzer for audio based effects."
+  },
+  "value": true
+}

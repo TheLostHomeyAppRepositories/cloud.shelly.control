@@ -84,11 +84,17 @@ export type LedStripStatus = {
   apower?: number;
   /** Internal temperature in Celsius (if temperature sensor is available) */
   temperature?: number;
+  /** Audio analyzer gain 0-100 (for devices with audio analyzer) */
+  audio_gain?: number;
+  /** Audio analyzer auto-gain normalization (for devices with audio analyzer) */
+  audio_norm?: boolean;
 };
 
 export type LedStripHomeySettings = {
   'LedStrip:initial_state': '0' | '1' | '2' | '3';
   'LedStrip:ddp_port': number;
+  'LedStrip:audio_gain': number;
+  'LedStrip:audio_norm': boolean;
 };
 
 /**
@@ -269,7 +275,15 @@ export default class LedStrip extends ComponentWithId<
       }
     }
 
-    // todo: implement more
+    if (status.audio_gain !== undefined || status.audio_norm !== undefined) {
+      const settings: Partial<LedStripHomeySettings> = {
+        'LedStrip:audio_gain': status.audio_gain,
+        'LedStrip:audio_norm': status.audio_norm,
+      };
+      await homeyDevice
+        .setComponentSettings(this.namespace, this.id, settings)
+        .catch(err => homeyDevice.error('Error while setting settings:', err));
+    }
   }
 
   public async onConfigUpdate(homeyDevice: ShellyLocalDevice, config: LedStripConfig): Promise<void> {
@@ -298,6 +312,13 @@ export default class LedStrip extends ComponentWithId<
 
     if (changedKeys.includes('LedStrip:ddp_port')) {
       changedConfig.ddp_port = newSettings['LedStrip:ddp_port'];
+    }
+
+    if (changedKeys.includes('LedStrip:audio_gain') || changedKeys.includes('LedStrip:audio_norm')) {
+      await this.Set(this.device.getChannel(), {
+        audio_gain: newSettings['LedStrip:audio_gain'],
+        audio_norm: newSettings['LedStrip:audio_norm'],
+      });
     }
 
     if (Object.keys(changedConfig).length <= 0) {

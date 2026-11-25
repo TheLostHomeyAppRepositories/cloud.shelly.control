@@ -1,0 +1,14 @@
+{
+  "id": "LedStrip:audio_gain",
+  "type": "number",
+  "label": {
+    "en": "LED Strip - Audio Analyzer Gain"
+  },
+  "hint": {
+    "en": "Gain used for the analyzer for audio based effects."
+  },
+  "value": 100,
+  "min": 0,
+  "max": 100,
+  "step": 1
+}
