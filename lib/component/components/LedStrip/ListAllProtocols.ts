@@ -1,8 +1,8 @@
 import type { RpcChannel } from '../../../rpc/channel/RpcChannel.js';
 import { createRequestFrame, type ResponseSuccessFrame } from '../../../rpc/Rpc.js';
 
-export type ListAllPalettesResponse = {
-  palettes: Array<{
+export type ListAllProtocolsResponse = {
+  protocols: Array<{
     id: number;
     key: string;
     name: string;
@@ -17,7 +17,7 @@ export type ListAllPalettesResponse = {
 export default async function ListAllProtocols(
   channel: RpcChannel,
   id: number,
-): Promise<ResponseSuccessFrame<ListAllPalettesResponse>> {
+): Promise<ResponseSuccessFrame<ListAllProtocolsResponse>> {
   const requestFrame = createRequestFrame('LedStrip.ListAllProtocols', { id });
   return channel.sendRequestFrame(requestFrame);
 }
