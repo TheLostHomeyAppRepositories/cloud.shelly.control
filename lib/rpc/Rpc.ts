@@ -1,8 +1,10 @@
 import { RPC_SRC } from '../config.js';
 
+let RPC_REQUEST_ID = 1;
+
 export function createRequestFrame(method: string, params?: object): RequestFrame {
   return {
-    id: Date.now(),
+    id: RPC_REQUEST_ID++,
     src: RPC_SRC,
     method: method,
     params: params,
