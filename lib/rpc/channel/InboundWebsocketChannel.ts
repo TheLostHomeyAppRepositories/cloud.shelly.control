@@ -7,6 +7,7 @@ import {
   type ResponseErrorFrame,
   type ResponseSuccessFrame,
   type UnknownFrame,
+  UNSET_REQUEST_FRAME_ID,
 } from '../Rpc.js';
 import type { RpcChannel } from './RpcChannel.js';
 import WebSocket, { type RawData } from 'ws';
@@ -42,6 +43,12 @@ export default class InboundWebsocketChannel implements RpcChannel {
   private reconnectTimeout?: NodeJS.Timeout;
   private closed = false;
   private keepAliveTimeout?: NodeJS.Timeout;
+
+  private messageId = 1;
+
+  private generateMessageId(): string | number {
+    return this.messageId++;
+  }
 
   public get wsState(): 0 | 1 | 2 | 3 {
     return this.ws.readyState;
@@ -252,6 +259,10 @@ export default class InboundWebsocketChannel implements RpcChannel {
   public async sendRequestFrame<Result extends object | null>(
     requestFrame: RequestFrame,
   ): Promise<ResponseSuccessFrame<Result>> {
+    if (requestFrame.id === UNSET_REQUEST_FRAME_ID) {
+      requestFrame.id = this.generateMessageId();
+    }
+
     try {
       let requestFrameMessage: string;
       if (this.auth !== undefined && this.ha1 !== null) {

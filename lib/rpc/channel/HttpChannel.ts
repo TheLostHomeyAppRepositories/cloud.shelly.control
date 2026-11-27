@@ -5,6 +5,7 @@ import {
   type ResponseErrorFrame,
   type ResponseFrame,
   type ResponseSuccessFrame,
+  UNSET_REQUEST_FRAME_ID,
 } from '../Rpc.js';
 import { RpcError } from '../RpcError.js';
 import { createAuthenticationResponse, NoPassword } from '../Authentication.js';
@@ -28,6 +29,12 @@ export class HttpError extends Error {
 export default class HttpChannel implements RpcChannel {
   private dispatcher: Dispatcher;
 
+  private messageId = 1;
+
+  private generateMessageId(): string | number {
+    return this.messageId++;
+  }
+
   public constructor(
     public readonly address: string,
     public readonly debug: (...args: unknown[]) => void,
@@ -48,6 +55,10 @@ export default class HttpChannel implements RpcChannel {
   public async sendRequestFrame<Result extends object | null>(
     requestFrame: RequestFrame,
   ): Promise<ResponseSuccessFrame<Result>> {
+    if (requestFrame.id === UNSET_REQUEST_FRAME_ID) {
+      requestFrame.id = this.generateMessageId();
+    }
+
     try {
       if (requestFrame.auth === undefined) {
         this.debug(`Sending ${requestFrame.id}:`, requestFrame.method);

@@ -9,6 +9,7 @@ import {
   type RequestFrame,
   type ResponseErrorFrame,
   type ResponseSuccessFrame,
+  UNSET_REQUEST_FRAME_ID,
 } from '../Rpc.js';
 import { createMitt, type UnionToIntersection } from '../../util.js';
 import { RpcError } from '../RpcError.js';
@@ -40,6 +41,12 @@ export default class OutboundWebsocketChannel implements RpcChannel {
   private readonly boundHandler: OmitThisParameter<(event: WsMessageEvent | WsClosedEvent) => void>;
 
   private keepAliveTimeout?: NodeJS.Timeout;
+
+  private messageId = 1;
+
+  private generateMessageId(): string | number {
+    return this.messageId++;
+  }
 
   public constructor(
     private readonly app: ShellyApp,
@@ -149,6 +156,10 @@ export default class OutboundWebsocketChannel implements RpcChannel {
   public async sendRequestFrame<Result extends object | null>(
     requestFrame: RequestFrame,
   ): Promise<ResponseSuccessFrame<Result>> {
+    if (requestFrame.id === UNSET_REQUEST_FRAME_ID) {
+      requestFrame.id = this.generateMessageId();
+    }
+
     try {
       const ws = await this.getWs();
       this.debug('Sending', requestFrame.method);
