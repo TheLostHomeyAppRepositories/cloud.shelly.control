@@ -1,5 +1,6 @@
 import type { RpcChannel } from './RpcChannel.js';
 import {
+  generateMessageId,
   prettyError,
   type RequestFrame,
   type ResponseErrorFrame,
@@ -31,10 +32,6 @@ export default class HttpChannel implements RpcChannel {
 
   private messageId = 1;
 
-  private generateMessageId(): string | number {
-    return this.messageId++;
-  }
-
   public constructor(
     public readonly address: string,
     public readonly debug: (...args: unknown[]) => void,
@@ -56,7 +53,7 @@ export default class HttpChannel implements RpcChannel {
     requestFrame: RequestFrame,
   ): Promise<ResponseSuccessFrame<Result>> {
     if (requestFrame.id === UNSET_REQUEST_FRAME_ID) {
-      requestFrame.id = this.generateMessageId();
+      requestFrame.id = generateMessageId(this.messageId++);
     }
 
     try {

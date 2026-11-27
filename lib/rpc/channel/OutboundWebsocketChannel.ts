@@ -4,6 +4,7 @@ import type mitt from 'mitt';
 import WebSocket from 'ws';
 import {
   createRequestFrame,
+  generateMessageId,
   type NotificationFrame,
   prettyError,
   type RequestFrame,
@@ -43,10 +44,6 @@ export default class OutboundWebsocketChannel implements RpcChannel {
   private keepAliveTimeout?: NodeJS.Timeout;
 
   private messageId = 1;
-
-  private generateMessageId(): string | number {
-    return this.messageId++;
-  }
 
   public constructor(
     private readonly app: ShellyApp,
@@ -157,7 +154,7 @@ export default class OutboundWebsocketChannel implements RpcChannel {
     requestFrame: RequestFrame,
   ): Promise<ResponseSuccessFrame<Result>> {
     if (requestFrame.id === UNSET_REQUEST_FRAME_ID) {
-      requestFrame.id = this.generateMessageId();
+      requestFrame.id = generateMessageId(this.messageId++);
     }
 
     try {

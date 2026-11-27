@@ -1,6 +1,7 @@
 import type ShellyApp from '../../../app.js';
 import {
   createRequestFrame,
+  generateMessageId,
   type NotificationFrame,
   prettyError,
   type RequestFrame,
@@ -45,10 +46,6 @@ export default class InboundWebsocketChannel implements RpcChannel {
   private keepAliveTimeout?: NodeJS.Timeout;
 
   private messageId = 1;
-
-  private generateMessageId(): string | number {
-    return this.messageId++;
-  }
 
   public get wsState(): 0 | 1 | 2 | 3 {
     return this.ws.readyState;
@@ -260,7 +257,7 @@ export default class InboundWebsocketChannel implements RpcChannel {
     requestFrame: RequestFrame,
   ): Promise<ResponseSuccessFrame<Result>> {
     if (requestFrame.id === UNSET_REQUEST_FRAME_ID) {
-      requestFrame.id = this.generateMessageId();
+      requestFrame.id = generateMessageId(this.messageId++);
     }
 
     try {

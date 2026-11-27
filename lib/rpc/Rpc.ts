@@ -2,6 +2,10 @@ import { RPC_SRC } from '../config.js';
 
 export const UNSET_REQUEST_FRAME_ID = -1;
 
+export function generateMessageId(counter: number): number {
+  return Number(String(Date.now()) + String(counter % 1000));
+}
+
 export function createRequestFrame(method: string, params?: object): RequestFrame {
   return {
     id: UNSET_REQUEST_FRAME_ID,
