@@ -19,7 +19,10 @@ export default class Shelly1PMMiniGen4ZigbeeDevice
     await initMeteringDevice(this, zclNode, {
       noPowerFactorReporting: true,
     });
-    await initElectricalMeasurementDevice(this, zclNode);
+    await initElectricalMeasurementDevice(this, zclNode, {
+      minMeasurementInterval: 5,
+      maxMeasurementInterval: 120,
+    });
 
     await this.initializeInputFlows(zclNode, [2]);
   }
