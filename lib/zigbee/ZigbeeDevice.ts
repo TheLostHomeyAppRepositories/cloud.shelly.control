@@ -71,12 +71,15 @@ export default abstract class ShellyZigbeeDevice
     }
   }
 
+  public isFirstInit(): boolean {
+    return this.getStoreValue('initialized') !== true;
+  }
+
   private async doConfiguration(zclNode: ZCLNode): Promise<void> {
     this.debug('Starting configuration...');
 
-    if (this.getStoreValue('initialized') !== true) {
+    if (this.isFirstInit()) {
       await this.firstInitConfigureDevice(zclNode);
-      await this.setStoreValue('initialized', true).catch(this.error);
     }
 
     // Let the device configure itself
@@ -94,6 +97,8 @@ export default abstract class ShellyZigbeeDevice
         this.error('Error while setting unavailable due to error during configuration:', err),
       );
     }
+
+    await this.setStoreValue('initialized', true).catch(this.error);
   }
 
   /** Use this method to configure the device-specific capabilities */
