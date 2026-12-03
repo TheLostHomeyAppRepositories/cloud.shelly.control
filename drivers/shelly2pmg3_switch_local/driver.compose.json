@@ -17,7 +17,10 @@
     "meter_power.exported",
     "measure_temperature",
     "hidden.has_input_button",
-    "hidden.has_input_switch"
+    "hidden.has_input_switch",
+    "hidden.has_temperature_measurement",
+    "alarm_generic",
+    "shelly_errors"
   ],
   "images": {
     "small": "/assets/drivers/shelly2pmg3/images/small.png",

@@ -9633,7 +9633,10 @@
         "meter_power",
         "measure_temperature.cover",
         "hidden.has_input_button",
-        "hidden.has_input_switch"
+        "hidden.has_input_switch",
+        "hidden.has_temperature_measurement",
+        "alarm_generic",
+        "shelly_errors"
       ],
       "capabilitiesOptions": {
         "alarm_generic": {
@@ -10277,7 +10280,10 @@
         "meter_power.exported",
         "measure_temperature",
         "hidden.has_input_button",
-        "hidden.has_input_switch"
+        "hidden.has_input_switch",
+        "hidden.has_temperature_measurement",
+        "alarm_generic",
+        "shelly_errors"
       ],
       "capabilitiesOptions": {
         "alarm_generic": {
