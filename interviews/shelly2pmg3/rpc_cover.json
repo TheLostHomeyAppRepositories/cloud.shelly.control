@@ -1,0 +1,348 @@
+[
+  {
+    "key": "ble",
+    "status": {
+      "addr": "b0:81:84:a2:a0:32,p",
+      "flags": ["advertising", "scanning"]
+    },
+    "config": {
+      "rpc": {
+        "enable": false
+      }
+    }
+  },
+  {
+    "key": "bthome",
+    "status": {},
+    "config": {}
+  },
+  {
+    "key": "bthomedevice:200",
+    "status": {
+      "id": 200,
+      "rssi": null,
+      "battery": null,
+      "packet_id": null,
+      "last_updated_ts": null,
+      "key": false,
+      "paired": false,
+      "rpc": false,
+      "rsv": -1,
+      "fw_ver": null
+    },
+    "config": {
+      "id": 200,
+      "addr": "38:39:8f:86:d5:4f",
+      "name": null,
+      "meta": {
+        "ui": {
+          "view": "regular"
+        }
+      }
+    },
+    "attrs": {
+      "model_id": 1,
+      "model_idname": "SBBT-002C"
+    }
+  },
+  {
+    "key": "bthomesensor:200",
+    "status": {
+      "id": 200,
+      "value": 100,
+      "last_updated_ts": 1768906195
+    },
+    "config": {
+      "id": 200,
+      "addr": "38:39:8f:86:d5:4f",
+      "name": null,
+      "obj_id": 1,
+      "idx": 0,
+      "meta": null
+    }
+  },
+  {
+    "key": "cloud",
+    "status": {
+      "connected": true
+    },
+    "config": {
+      "enable": true,
+      "server": "shelly-238-eu.shelly.cloud:6022/jrpc"
+    }
+  },
+  {
+    "key": "cover:0",
+    "status": {
+      "id": 0,
+      "source": "init",
+      "tag": null,
+      "state": "stopped",
+      "apower": 0,
+      "voltage": 229.5,
+      "current": 0,
+      "pf": 0,
+      "freq": 50,
+      "aenergy": {
+        "total": 0,
+        "by_minute": [0, 0, 0],
+        "minute_ts": 1796289780
+      },
+      "temperature": {
+        "tC": 44.4,
+        "tF": 111.9
+      },
+      "pos_control": false,
+      "last_direction": "close"
+    },
+    "config": {
+      "id": 0,
+      "name": null,
+      "motor": {
+        "idle_power_thr": 2,
+        "idle_confirm_period": 0.25
+      },
+      "maxtime_open": 60,
+      "maxtime_close": 60,
+      "initial_state": "stopped",
+      "invert_directions": false,
+      "maintenance_mode": false,
+      "in_mode": "dual",
+      "in_locked": false,
+      "swap_inputs": false,
+      "safety_switch": {
+        "enable": false,
+        "direction": "both",
+        "action": "stop",
+        "allowed_move": null
+      },
+      "power_limit": 2800,
+      "voltage_limit": 280,
+      "undervoltage_limit": 0,
+      "current_limit": 10,
+      "obstruction_detection": {
+        "enable": false,
+        "direction": "both",
+        "action": "stop",
+        "power_thr": 1000,
+        "holdoff": 1
+      },
+      "slat": {
+        "enable": false,
+        "open_time": 1.5,
+        "close_time": 1.5,
+        "step": 20,
+        "retain_pos": false,
+        "precise_ctl": false
+      }
+    },
+    "attrs": {
+      "inputs": [0, 1]
+    }
+  },
+  {
+    "key": "input:0",
+    "status": {
+      "id": 0,
+      "state": false
+    },
+    "config": {
+      "id": 0,
+      "name": null,
+      "type": "switch",
+      "enable": true,
+      "invert": false,
+      "factory_reset": true
+    }
+  },
+  {
+    "key": "input:1",
+    "status": {
+      "id": 1,
+      "state": false
+    },
+    "config": {
+      "id": 1,
+      "name": null,
+      "type": "switch",
+      "enable": true,
+      "invert": false,
+      "factory_reset": true
+    }
+  },
+  {
+    "key": "knx",
+    "status": {},
+    "config": {
+      "enable": false,
+      "ia": "15.15.255",
+      "routing": {
+        "addr": "224.0.23.12:3671"
+      }
+    }
+  },
+  {
+    "key": "matter",
+    "status": {
+      "num_fabrics": 0,
+      "commissionable": false
+    },
+    "config": {
+      "enable": false
+    }
+  },
+  {
+    "key": "mqtt",
+    "status": {
+      "connected": false
+    },
+    "config": {
+      "enable": false,
+      "server": null,
+      "client_id": "shelly2pmg3-b08184a2a030",
+      "user": null,
+      "ssl_ca": null,
+      "topic_prefix": "shelly2pmg3-b08184a2a030",
+      "rpc_ntf": true,
+      "status_ntf": false,
+      "use_client_cert": false,
+      "enable_rpc": true,
+      "enable_control": true
+    }
+  },
+  {
+    "key": "sys",
+    "status": {
+      "mac": "B08184A2A030",
+      "restart_required": false,
+      "time": "10:23",
+      "unixtime": 1796289807,
+      "last_sync_ts": 1796289747,
+      "uptime": 67,
+      "ram_size": 268920,
+      "ram_free": 87908,
+      "ram_min_free": 67380,
+      "fs_size": 917504,
+      "fs_free": 385024,
+      "cfg_rev": 51,
+      "kvs_rev": 0,
+      "schedule_rev": 1,
+      "webhook_rev": 2,
+      "btrelay_rev": 1,
+      "bthc_rev": 0,
+      "available_updates": {
+        "beta": {
+          "version": "2.2.2-beta1"
+        }
+      },
+      "reset_reason": 3,
+      "backup": {},
+      "default_config": {
+        "exists": false
+      },
+      "utc_offset": 3600
+    },
+    "config": {
+      "device": {
+        "name": null,
+        "mac": "B08184A2A030",
+        "fw_id": "20261109-150652/2.2.0-g7968dca",
+        "discoverable": true,
+        "eco_mode": false,
+        "profile": "cover",
+        "addon_type": null,
+        "tls_check_cert_validity_time": true,
+        "enhanced_security": false
+      },
+      "location": {
+        "tz": "Europe/Amsterdam",
+        "lat": 52.2159,
+        "lon": 6.9091
+      },
+      "debug": {
+        "level": 2,
+        "file_level": null,
+        "mqtt": {
+          "enable": false
+        },
+        "websocket": {
+          "enable": false
+        },
+        "file_log": {
+          "enable": false
+        },
+        "udp": {
+          "addr": null
+        }
+      },
+      "ui_data": {
+        "device_revision": "1-51"
+      },
+      "rpc_udp": {
+        "dst_addr": null,
+        "listen_port": null
+      },
+      "sntp": {
+        "server": "time.cloudflare.com"
+      },
+      "cfg_rev": 51
+    }
+  },
+  {
+    "key": "wifi",
+    "status": {
+      "sta_ip": "192.168.222.195",
+      "status": "got ip",
+      "ssid": "DrensoDev",
+      "channel": 11,
+      "rssi": -46,
+      "bssid": "76:ac:b9:2c:8c:03",
+      "sta_ip6": ["fe80::b281:84ff:fea2:a030", "fda3:bd4d:c635:57e8:b281:84ff:fea2:a030"]
+    },
+    "config": {
+      "ap": {
+        "ssid": "Shelly2PMG3-B08184A2A030",
+        "is_open": true,
+        "enable": false,
+        "range_extender": {
+          "enable": false
+        }
+      },
+      "sta": {
+        "ssid": "DrensoDev",
+        "is_open": false,
+        "enable": true,
+        "ipv4mode": "dhcp",
+        "ip": null,
+        "netmask": null,
+        "gw": null,
+        "nameserver": null
+      },
+      "sta1": {
+        "ssid": null,
+        "is_open": true,
+        "enable": false,
+        "ipv4mode": "dhcp",
+        "ip": null,
+        "netmask": null,
+        "gw": null,
+        "nameserver": null
+      },
+      "roam": {
+        "rssi_thr": -80,
+        "interval": 60
+      }
+    }
+  },
+  {
+    "key": "ws",
+    "status": {
+      "connected": true
+    },
+    "config": {
+      "enable": true,
+      "server": "wss://192.168.222.137:6114",
+      "ssl_ca": "*"
+    }
+  }
+]
